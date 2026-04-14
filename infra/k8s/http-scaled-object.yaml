@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: reverent-aarav-6b8929f5b0-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-7cff5f-coll-a96c6a881e6c490d8d5bc4cb7186c05c/ # e.g. /infallible-naveen-... reverent-aarav-6b8929f5b0/
+  scaleTargetRef:
+    name: reverent-aarav-6b8929f5b0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: reverent-aarav-6b8929f5b0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
